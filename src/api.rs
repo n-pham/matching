@@ -1,5 +1,5 @@
 use dioxus::prelude::*;
-use crate::models::{HighScore, Card};
+use crate::models::{Card};
 use rand::seq::SliceRandom;
 
 // Hard-coded list of assets that exist in the folder (verified previously)
@@ -50,7 +50,7 @@ pub fn shuffle_cards_logic() -> Vec<Card> {
     artboards.shuffle(&mut rng);
     
     // Take 6 pairs (12 cards total for 4x3 grid)
-    let selected = &artboards[0..6];
+    let selected = &artboards[0..10];
     let mut cards = Vec::new();
     let mut id = 0;
     for path in selected {
