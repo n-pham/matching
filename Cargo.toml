@@ -58,7 +58,6 @@ dioxus-ssr = "0.7.3"
 
 [profile.release]
 # Optimize for small Wasm binaries
-opt-level = 'z'
-lto = true
-codegen-units = 1
-panic = 'abort'
+opt-level = 1
+lto = false
+codegen-units = 16
