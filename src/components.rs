@@ -3,10 +3,13 @@ use crate::models::Card;
 
 #[component]
 pub fn CardComponent(card: Card, on_click: EventHandler<i32>) -> Element {
+    fn svg_data_uri(svg: &str) -> String {
+        format!("data:image/svg+xml;utf8,{}", svg.replace('#', "%23"))
+    }
     let src = if card.is_flipped || card.is_matched {
         card.image_path.clone()
     } else {
-        asset!("/assets/face-down.svg").to_string()
+        svg_data_uri(include_str!("../assets/face-down.svg"))
     };
 
     let matched_class = if card.is_matched { "matched" } else { "" };
